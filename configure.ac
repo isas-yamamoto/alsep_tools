@@ -33,7 +33,6 @@ AC_CONFIG_FILES([Makefile
                  pgcopy/Makefile
                  script/Makefile
                  csv/Makefile
-                 sql/Makefile
-                 csv_for_d5a/Makefile])
+                 sql/Makefile])
 AC_PROG_RANLIB
 AC_OUTPUT
