@@ -110,10 +110,10 @@ int is_numeric(const char *s) {
  */
 char* intary2str(int *data, size_t size, char *str, size_t maxstr) {
   size_t i, len;
-  char num[12]; // -2147483648
+  char num[13]; // "-2147483648," + NUL
   str[0] = '\0';
   for(i=0U; i<size; ++i) {
-    sprintf(num,"%d,", data[i]);
+    snprintf(num, sizeof(num), "%d,", data[i]);
     if( strlen(num)+strlen(str) < maxstr ) {
       strcat(str,num);
     } else {
