@@ -8,6 +8,10 @@ on:
 jobs:
   build:
     runs-on: ubuntu-latest
+    env:
+      # Treat warnings as errors in CI only. They are passed to make rather
+      # than configure so that configure's feature checks are not affected.
+      WARN_FLAGS: -O2 -Wall -Wextra -Werror
     steps:
       - uses: actions/checkout@v4
 
@@ -23,10 +27,10 @@ jobs:
         run: ./configure
 
       - name: Build
-        run: make -j"$(nproc)"
+        run: make -j"$(nproc)" CFLAGS="$WARN_FLAGS" CXXFLAGS="$WARN_FLAGS"
 
       - name: Test
-        run: make check
+        run: make check CFLAGS="$WARN_FLAGS" CXXFLAGS="$WARN_FLAGS"
 
       - name: Show test log on failure
         if: failure()
