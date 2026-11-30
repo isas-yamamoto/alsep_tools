@@ -1,5 +1,5 @@
 /*! @file wtninfo.c
- *  @brief WTNデータの情報を表示するプログラム
+ *  @brief Show information about WTN data
  *  @author: Yukio Yamamoto, Ryuhei Yamada
  *  @date 2011/02/02
  */

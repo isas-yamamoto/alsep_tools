@@ -36,8 +36,6 @@ int main(int argc, char** argv) {
   int i;
   
   
-  //initial value of Frame time error at last frame in one record
-  
   // ----------------------------------------
   // Apollo related variables
   // ----------------------------------------

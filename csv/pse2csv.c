@@ -82,7 +82,7 @@ int main(int argc, char **argv)
   long frame_offset;
   char *basec, *bname;
 
-  //initial value of Frame time error at last frame in one record
+  // msec_of_year of the last frame in the previous record (for time_diff)
   uint64_t msec_of_year_fmax = 0;
 
   // ----------------------------------------
@@ -146,7 +146,7 @@ int main(int argc, char **argv)
       size_part = SIZE_DATA_PART_NEW;
     }
 
-    // register first frame into database
+    // output the first frame
     frame_offset = SIZE_PSE_HEADER;
     pf[0] = binary2pse_frame(pr, &record[frame_offset]);
     pf[0].spz[0] = pf[0].spz[1];
@@ -157,7 +157,7 @@ int main(int argc, char **argv)
 
     pse_csv_output(bname, pr, pf[0]);
 
-    // register remnant frames into database
+    // output the remaining frames
     for (i = 1; i < (int)(SIZE_LOGICAL_RECORD * pr.phys_records); i++)
     {
       frame_offset = SIZE_PSE_HEADER + size_part * i;

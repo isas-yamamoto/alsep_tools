@@ -8,7 +8,7 @@
 #define __WTH_H__
 
 // ------------------------------
-// Work Tape Normal Bit Rate data record size
+// Work Tape High Bit Rate data record size
 // ------------------------------
 // header_size: 16 octets
 // frame_size:  96 octets
@@ -93,10 +93,10 @@ typedef struct tag_wth_frame {
   //! original 7-track record number (first subframe only)
   uint32_t original_rec_num;
 
-  //! sync pattern Baker code
+  //! sync pattern Barker code
   uint32_t sync_code;
 
-  //! sync pattern Baker code compliment
+  //! sync pattern Barker code complement
   uint32_t sync_code_comp;
 
   //! dp
@@ -108,7 +108,7 @@ typedef struct tag_wth_frame {
   //! sub frame
   uint32_t sub_frame;
 
-  //! Frame time difference in one record
+  //! time difference from the previous frame [msec]
   int64_t time_diff;
 
   //! Process flag
@@ -117,7 +117,7 @@ typedef struct tag_wth_frame {
   //! Error flag
   uint32_t error_flag;
   
-  //! frame counter
+  //! frame counter of the previous frame
   uint32_t prev_frame;
 
 } wth_frame;

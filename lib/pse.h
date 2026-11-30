@@ -1,5 +1,5 @@
 /*! @file pse.h
- *  @brief PSE関連の共通項目を束ねたヘッダ
+ *  @brief Definitions for PSE (Passive Seismic Experiment) data
  *  @author: Yukio Yamamoto, Ryuhei Yamada
  *  @date 2011/06/15
  */
@@ -42,7 +42,8 @@ typedef struct tag_pse_record {
   uint32_t apollo_station;
 
   //! original tape sequence number for PSE tapes;
-  //! 2-digit station code plus 3-digit original
+  //! 2-digit station code plus 3-digit original event tape
+  //! sequence number for Event tapes
   uint32_t tape_seq;
   uint32_t record_number;
   uint32_t year;
@@ -72,13 +73,13 @@ typedef struct tag_pse_frame {
   //! data rate (1=1060bps, 0=530bps)
   uint32_t data_rate;
   
-  //! data rate (1=1060bps, 0=530bps)
+  //! ALSEP word 5 (10 bits)
   uint32_t alsep_word5;
   
-  //! sync pattern Baker code
+  //! sync pattern Barker code
   uint32_t sync_code;
   
-  //! sync pattern Baker code compliment
+  //! sync pattern Barker code complement
   uint32_t sync_code_comp;
   
   //! frame counter
@@ -117,7 +118,7 @@ typedef struct tag_pse_frame {
   //! Command Verification
   int32_t cv;
 
-  //! Frame time error in one record
+  //! time difference from the previous frame [msec]
   int64_t time_diff;
 
   //! Process flag
@@ -126,7 +127,7 @@ typedef struct tag_pse_frame {
   //! Error flag
   uint32_t error_flag;
 
-  //! frame counter
+  //! frame counter of the previous frame
   uint32_t prev_frame;
 
 } pse_frame;

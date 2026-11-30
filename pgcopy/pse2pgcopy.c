@@ -42,7 +42,7 @@ int main(int argc, char** argv) {
   int i;
   long rec_offset, frame_offset;
   
-  //initial value of Frame time error at last frame in one record
+  // msec_of_year of the last frame in the previous record (for time_diff)
   uint64_t msec_of_year_fmax = 0;
   int32_t prev_frame = -1;
 
@@ -138,7 +138,7 @@ int main(int argc, char** argv) {
     print_pg_copy_init();    
     print_pg_copy(id, rec_offset+frame_offset, size_part, pr,pf[0]);
     
-    // register remnant frames into database
+    // register the remaining frames into database
     for(i = 1; i < (int)(SIZE_LOGICAL_RECORD * pr.phys_records);i++) {
       frame_offset = SIZE_PSE_HEADER+size_part*i;
       unsigned char* frame = &record[frame_offset];

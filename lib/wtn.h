@@ -49,10 +49,11 @@ typedef struct tag_wtn_record {
   //! 3 to identify Normal-Bit-Rate Work tape
   uint32_t id_normal;
 
-  //! Active Station code
+  //! Active station codes (1:Apollo 12, 2:Apollo 15, 3:Apollo 16,
+  //! 4:Apollo 14, 5:Apollo 17)
   uint32_t active_station[5];
   
-  //! Number of active stations (1:site12 2:site15 3:site16 4:site14 5:site17)
+  //! Number of active stations (1-5)
   uint32_t num_asta;
   
   //! Original 9 track ID
@@ -101,10 +102,10 @@ typedef struct tag_wtn_frame {
   //! original 7-track record number (first subframe only)
   uint32_t original_rec_num;
 
-  //! sync pattern Baker code
+  //! sync pattern Barker code
   uint32_t sync_code;
 
-  //! sync pattern Baker code compliment
+  //! sync pattern Barker code complement
   uint32_t sync_code_comp;
 
   //! frame counter
@@ -161,7 +162,7 @@ typedef struct tag_wtn_frame {
   //! Command Verification
   int32_t cv;
 
-  //! Frame time difference in one record
+  //! time difference from the previous frame [msec]
   int64_t time_diff;
 
   //! Process flag
@@ -170,7 +171,7 @@ typedef struct tag_wtn_frame {
   //! Error flag
   uint32_t error_flag;
   
-  //! frame counter
+  //! frame counter of the previous frame
   uint32_t prev_frame;
   
 } wtn_frame;

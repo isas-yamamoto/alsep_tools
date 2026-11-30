@@ -1,5 +1,5 @@
 /*! @file wthinfo.c
- *  @brief WTHデータの情報を表示するプログラム
+ *  @brief Show information about WTH data
  *  @author: Yukio Yamamoto, Ryuhei Yamada
  *  @date 2011/06/15
  */
@@ -86,7 +86,7 @@ int main(int argc, char** argv) {
   uint32_t doy, hh, mm, ss, ms;
   uint32_t doy_last=-1,hh_last=-1,mm_last=-1,ss_last=-1,ms_last=-1;
 
-  // verboseフラグ
+  // verbose flags
   int verbose_record = 0;
   int verbose_frame = 0;
   int verbose_data = 0;
@@ -105,7 +105,7 @@ int main(int argc, char** argv) {
   int fmax = -1;
   int num_header = 2;
 
-  // 引数の確認
+  // check arguments
   while ((ch=getopt(argc, argv, "rfdi"))!=-1) {
     switch(ch) {
     case 'r':

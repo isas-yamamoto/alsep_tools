@@ -7,11 +7,10 @@
 #include "util.h"
 
 /*!
- * @brief WTNレコードをチェックしエラーを返す。
+ * @brief Check a WTN record header and return error flags
  *
- * @param[in] wnr WTNレコード構造体
- * @return エラーがない場合は0を返す。
- * エラーがある場合はエラーのマスク値を返す。
+ * @param[in] wnr WTN record
+ * @return 0 if no error is found, otherwise a bitmask of ERROR_* flags
  */
 int check_wtn_record(wtn_record wnr) {
   int ret = ERROR_NONE;
@@ -39,11 +38,11 @@ int check_wtn_record(wtn_record wnr) {
 
 
 /*!
- * @brief WTNフレームをチェックしエラーを返す。
+ * @brief Check a WTN frame and return error flags
  *
- * @param[in] wnf WTNフレーム構造体
- * @return 成功したときは0を返す。
- * 失敗したときはエラー番号マスク値を返す。
+ * @param[in] wnf WTN frame
+ * @param[in] year year of the record
+ * @return 0 if no error is found, otherwise a bitmask of ERROR_* flags
  */
 int check_wtn_frame(wtn_frame wnf, int year) {
   int error_flag = 0;
@@ -66,7 +65,7 @@ int check_wtn_frame(wtn_frame wnf, int year) {
     error_flag |= ERROR_INVALID_SYNC_CODE;
   }
   
-  //! these judgment using 10, 100 below is not so meaningful.
+  //! The 10 ms and 100 ms thresholds below are rough heuristics.
   delta = wnf.time_diff - VALID_FRAME_RATE;
   delta = (delta < 0) ? -delta : delta;
   if (delta >10 && delta <= 100) {
@@ -86,10 +85,10 @@ int check_wtn_frame(wtn_frame wnf, int year) {
 }
 
 /*!
- * @brief バイナリデータをWTNレコード構造体に展開する
+ * @brief Decode binary data into a WTN record
  *
- * @param[in] record バイナリデータ
- * @return WTNレコード構造体を返す。
+ * @param[in] header binary header data
+ * @return decoded WTN record
  */
 wtn_record binary2wtn_record(const unsigned char *header) {
   wtn_record wnr;
@@ -134,11 +133,11 @@ wtn_record binary2wtn_record(const unsigned char *header) {
 }
 
 /*!
- * @brief バイナリデータをWTNフレーム構造体に展開する
+ * @brief Decode binary data into a WTN frame
  *
- * @param[in] wnr WTNレコード構造体
- * @param[in] frame バイナリデータ
- * @return WTNフレーム構造体を返す。
+ * @param[in] wnr WTN record
+ * @param[in] frame binary frame data
+ * @return decoded WTN frame
  */
 wtn_frame binary2wtn_frame(wtn_record wnr, const unsigned char *frame) {
   int i, j;
@@ -279,10 +278,10 @@ wtn_frame binary2wtn_frame(wtn_record wnr, const unsigned char *frame) {
 }
 
 /*!
- * @brief パッケージIDからアポロ号数を取得する
+ * @brief Convert an ALSEP package ID to the Apollo mission number
  *
- * @param[in] package_id パッケージID
- * @return アポロ号数
+ * @param[in] package_id ALSEP package ID (1-5)
+ * @return Apollo mission number (12, 14, 15, 16 or 17), or -1 if unknown
  */
 int package_id2station_id(uint32_t package_id) {
   int apollo_station = -1;

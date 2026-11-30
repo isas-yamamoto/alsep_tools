@@ -1,5 +1,5 @@
 /*! @file error.c
- *  @brief エラー処理に関係する関数群
+ *  @brief Logging functions
  *  @author: Yukio Yamamoto,Ryuhei Yamada
  *  @date 2010/08/25
  */
@@ -11,13 +11,13 @@
 #define SIZE_TIME_STRING 256
 
 /*!
- * @brief エラー発生時にログを残す
+ * @brief Write a timestamped log message to stderr
  *
- * @param[in] type エラーの種類(INFO,WARNING,ERROR)
- * @param[in] filename 対象するファイル名
- * @param[in] line 行番号
- * @param[in] format 出力メッセージフォーマット(printf形式)
- * @param[in] ... 可変引数
+ * @param[in] type log level (LOG_INFO, LOG_WARNING or LOG_ERROR)
+ * @param[in] filename source file name (usually __FILE__)
+ * @param[in] line source line number (usually __LINE__)
+ * @param[in] format printf-style message format
+ * @param[in] ... arguments for format
  */
 void log_printf(int type, const char* filename, int line, char *format, ...) {
   char timestr[SIZE_TIME_STRING];

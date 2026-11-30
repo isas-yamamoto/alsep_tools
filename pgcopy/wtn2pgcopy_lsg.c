@@ -1,5 +1,5 @@
 /*! @file wtn2pgcopy_lsg.c
- *  @brief WTNデータのLSG部をRDBMSに格納するプログラム
+ *  @brief Register the LSG part of WTN raw data to RDBMS
  *  @author: Yukio Yamamoto, Ryuhei Yamada
  *  @date 2011/06/19
  */
@@ -34,8 +34,6 @@ int main(int argc, char** argv) {
   uint32_t process_flag;
   int i;
   
-  
-  //initial value of Frame time error at last frame in one record
   
   // ----------------------------------------
   // Apollo related variables

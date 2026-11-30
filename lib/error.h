@@ -1,5 +1,5 @@
 /*! @file error.h
- *  @brief エラー処理に関係する定義群および関数群
+ *  @brief Error codes and logging functions
  *  @author: Yukio Yamamoto,Ryuhei Yamada
  *  @date 2010/08/25
  */

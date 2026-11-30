@@ -1,5 +1,5 @@
 /*! @file
- *  @brief PSE,WT-N,WT-Hで共通的に利用する関数郡
+ *  @brief Utility functions shared by the PSE, WT-N and WT-H tools
  *  @author: Yukio Yamamoto,Ryuhei Yamada
  *  @date 2010/08/25
  *  @version 0.1
@@ -12,15 +12,16 @@
 #include "util.h"
 
 /*!
- * @brief 年単位の通算ミリ秒を年単位の通算日(DOY)と時刻に変換する
+ * @brief Convert milliseconds of year to day of year (DOY) and time of day
  *
- * @param[in] msec_of_year 年単位の通算ミリ秒
- * @param[out] doy 年単位の通算日
- * @param[out] hh 時 (0-23)
- * @param[out] mm 分 (0-59)
- * @param[out] ss 秒 (0-59)
- * @param[out] ms ミリ秒 (0-999)
- * @attention 入力値msec_of_yearの最小値は8640000[msec]、出力のdoyの最小値は1である
+ * @param[in] msec_of_year milliseconds of year
+ * @param[out] doy day of year
+ * @param[out] hh hours (0-23)
+ * @param[out] mm minutes (0-59)
+ * @param[out] ss seconds (0-59)
+ * @param[out] ms milliseconds (0-999)
+ * @attention DOY 1 starts at 86,400,000 msec, so the minimum valid
+ *  msec_of_year is 86,400,000 and the minimum doy is 1.
  */
 void msec_of_year_to_date(int64_t msec_of_year,
                           uint32_t *doy, uint32_t* hh, uint32_t *mm, uint32_t *ss, uint32_t *ms ) {
@@ -75,11 +76,12 @@ int32_t doy_to_date_string(uint32_t year, uint32_t doy, char date_string[11]) {
 }
 
 /*!
- * @brief 文字列が数値かどうか確認する。
+ * @brief Check whether a string is a decimal integer
  *
- * @param[in] s 確認対象の文字列
- * @return 文字列が数値の場合1を返す。
- * 文字列が数値でない場合0を返す。
+ * @param[in] s string to check
+ * @return 1 if s consists of digits with an optional leading '-',
+ *  otherwise 0
+ * @note A lone "-" is also accepted.
  */
 int is_numeric(const char *s) {
   size_t i;
@@ -99,14 +101,13 @@ int is_numeric(const char *s) {
 }
 
 /*!
- * @brief int型配列からSQL99のARRAY形式文字列を作成する。
+ * @brief Format an int array as comma-separated elements of an SQL array
  *
- * @Param[in] data int型配列
- * @Param[in] size int型配列のサイズ
- * @Param[out] str  返却される文字列へのポインタ
- * @Param[in] maxstr 文字列型のサイズ
- * @return 作成したSQL99文字列を返す。
- * 失敗した場合はNULLを返す。
+ * @param[in] data int array
+ * @param[in] size number of elements in data
+ * @param[out] str output buffer
+ * @param[in] maxstr size of str in bytes
+ * @return str on success, or NULL if str is too small
  */
 char* intary2str(int *data, size_t size, char *str, size_t maxstr) {
   size_t i, len;
@@ -128,11 +129,10 @@ char* intary2str(int *data, size_t size, char *str, size_t maxstr) {
 }
 
 /*!
- * @brief ファイル名からファイルサイズを取得する
+ * @brief Get the size of a file
  *
- * @Param[in] filename ファイル名
- * @return ファイルサイズを返す。
- * 失敗した場合は負の値を返す。
+ * @param[in] filename path to the file
+ * @return file size in bytes, or a negative value on failure
  */
 ssize_t filesize(const char *filename) {
   ssize_t fsize = -1;
@@ -150,13 +150,14 @@ ssize_t filesize(const char *filename) {
 }
 
 /*!
- * @brief 前後2点ずつ合計4点を利用してラグランジ法によりデータを補間する。
+ * @brief Interpolate a sample by 4-point Lagrange interpolation,
+ *  using two points on each side
  *
- * @param[in] x1 補間対象点の2つ前の点
- * @param[in] x2 補間対象点の1つ前の点
- * @param[in] x3 補間対象点の1つ後の点
- * @param[in] x4 補間対象点の2つ後の点
- * @return 補間された値を返す
+ * @param[in] x1 second point before the target
+ * @param[in] x2 point just before the target
+ * @param[in] x3 point just after the target
+ * @param[in] x4 second point after the target
+ * @return interpolated value, rounded half up for non-negative results
  */
 int32_t interp(int32_t x1, int32_t x2, int32_t x3, int32_t x4) {
   return ((x2+x3)*4-(x1+x4)+3)/6;
@@ -165,9 +166,10 @@ int32_t interp(int32_t x1, int32_t x2, int32_t x3, int32_t x4) {
 /*!
  * @brief Validate date
  *
- * @param[in] year
- * @param[in] msec
- * @return True if the year and msec is valid
+ * @param[in] apollo_station Apollo station number
+ * @param[in] year year
+ * @param[in] msec milliseconds of year
+ * @return TRUE if the date is valid and within the station's operating period
  */
 int validate_date(int apollo_station, int year, uint64_t msec) {
   uint32_t doy, hh, mm, ss, ms;

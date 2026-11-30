@@ -7,11 +7,10 @@
 #include "util.h"
 
 /*!
- * @brief PSEレコードをチェックしエラーを返す。
+ * @brief Check a PSE record header and return error flags
  *
- * @param[in] pr PSEレコード構造体
- * @return エラーがない場合は0を返す。
- * エラーがある場合はエラーのマスク値を返す。
+ * @param[in] pr PSE record
+ * @return 0 if no error is found, otherwise a bitmask of ERROR_* flags
  */
 int check_pse_record(pse_record pr) {
   int ret = ERROR_NONE;
@@ -62,11 +61,12 @@ int check_pse_record(pse_record pr) {
 }
 
 /*!
- * @brief PSEフレームをチェックしエラーを返す。
+ * @brief Check a PSE frame and return error flags
  *
- * @param[in] pf PSEフレーム構造体
- * @return 成功したときは0を返す。
- * 失敗したときはエラー番号マスク値を返す。
+ * @param[in] pf PSE frame
+ * @param[in] apollo_station Apollo station number
+ * @param[in] year year of the record
+ * @return 0 if no error is found, otherwise a bitmask of ERROR_* flags
  */
 int check_pse_frame(pse_frame pf, int apollo_station, int year) {
   int error_flag = 0;
@@ -76,7 +76,7 @@ int check_pse_frame(pse_frame pf, int apollo_station, int year) {
     error_flag |= ERROR_INVALID_DATETIME;
   }
   
-  //! HK must be equal to and less than 255 due to 8 effective bits.
+  //! HK must be less than or equal to 255 because it has 8 effective bits.
   //! see 'APOLLO LUNAR SURFACE EXPERIMENT PACKAGE
   //! ARCHIVE TAPE DESCRIPTION DOCUMENT (JSC-09652)'
   //! 1.4.1.2.3 ALSEP Word 33 - Housekeeping
@@ -84,7 +84,7 @@ int check_pse_frame(pse_frame pf, int apollo_station, int year) {
     error_flag |= ERROR_INVALID_HK;
   }
   
-  //! these judgment using 10, 100 below is not so meaningful.
+  //! The 10 ms and 100 ms thresholds below are rough heuristics.
   delta = pf.time_diff - VALID_FRAME_RATE;
   delta = (delta < 0) ? -delta : delta;
   if (delta >10 && delta <= 100) {
@@ -108,10 +108,10 @@ int check_pse_frame(pse_frame pf, int apollo_station, int year) {
 }
 
 /*!
- * @brief バイナリデータをPSEレコード構造体に展開する
+ * @brief Decode binary data into a PSE record
  *
- * @param[in] record バイナリデータ
- * @return PSEレコード構造体を返す。
+ * @param[in] record binary record data
+ * @return decoded PSE record
  */
 pse_record binary2pse_record(const unsigned char *record) {
   pse_record pr;
@@ -155,11 +155,11 @@ pse_record binary2pse_record(const unsigned char *record) {
 }
 
 /*!
- * @brief バイナリデータをPSEフレーム構造体に展開する
+ * @brief Decode binary data into a PSE frame
  *
- * @param[in] pr PSEレコード構造体
- * @param[in] frame バイナリデータ
- * @return PSEフレーム構造体を返す。
+ * @param[in] pr PSE record
+ * @param[in] frame binary frame data
+ * @return decoded PSE frame
  */
 pse_frame binary2pse_frame(pse_record pr, const unsigned char *frame) {
   int i;

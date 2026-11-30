@@ -1,5 +1,5 @@
 /*! @file wtn2pgcopy.c
- *  @brief WTNデータをRDBMSに格納するプログラム
+ *  @brief Register WTN raw data to RDBMS
  *  @author: Yukio Yamamoto, Ryuhei Yamada
  *  @date 2011/02/02
  */
@@ -33,8 +33,6 @@ int main(int argc, char** argv) {
   uint32_t process_flag;
   int i;
   
-  
-  //initial value of Frame time error at last frame in one record
   
   // ----------------------------------------
   // Apollo related variables

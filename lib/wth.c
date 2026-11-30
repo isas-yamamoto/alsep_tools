@@ -9,11 +9,10 @@
 int validate_lspe_date(int year, uint64_t msec);
 
 /*!
- * @brief WTHレコードをチェックしエラーを返す。
+ * @brief Check a WTH record header and return error flags
  *
- * @param[in] whr WTHレコード構造体
- * @return エラーがない場合は0を返す。
- * エラーがある場合はエラーのマスク値を返す。
+ * @param[in] whr WTH record
+ * @return 0 if no error is found, otherwise a bitmask of ERROR_* flags
  */
 int check_wth_record(wth_record whr) {
   int ret = ERROR_NONE;
@@ -40,11 +39,11 @@ int check_wth_record(wth_record whr) {
 }
 
 /*!
- * @brief WTHフレームをチェックしエラーを返す。
+ * @brief Check a WTH frame and return error flags
  *
- * @param[in] whf WTHフレーム構造体
- * @return 成功したときは0を返す。
- * 失敗したときはエラー番号マスク値を返す。
+ * @param[in] whf WTH frame
+ * @param[in] year year of the record
+ * @return 0 if no error is found, otherwise a bitmask of ERROR_* flags
  */
 int check_wth_frame(wth_frame whf, int year) {
   int error_flag = 0;
@@ -65,7 +64,7 @@ int check_wth_frame(wth_frame whf, int year) {
     error_flag |= ERROR_INVALID_SYNC_CODE;
   }
   
-  //! these judgement using 10, 100 below is not so meaningful.
+  //! The 10 ms and 100 ms thresholds below are rough heuristics.
   delta = whf.time_diff - VALID_FRAME_RATE_WTH;
   delta = (delta < 0) ? -delta : delta;
   if (delta >10 && delta <= 100) {
@@ -79,17 +78,16 @@ int check_wth_frame(wth_frame whf, int year) {
 }
 
 /*!
- * @brief バイナリデータをWTHフレーム構造体に展開する
+ * @brief Decode binary data into a WTH record
  *
- * @param[in] wnr WTHレコード構造体
- * @param[in] frame バイナリデータ
- * @return WTHフレーム構造体を返す。
+ * @param[in] header binary header data
+ * @return decoded WTH record
  */
 wth_record binary2wth_record(const unsigned char *header) {
   wth_record whr;
   
   // Header Format ------------------------------
-  // 1-2 ... 3 to identify Normal-Bit-Rate Work tape
+  // 1-2 ... 4 to identify High-Bit-Rate Work tape
   whr.id = header[0];
   whr.id = (whr.id << 8) + header[1];
   
@@ -124,11 +122,11 @@ wth_record binary2wth_record(const unsigned char *header) {
 }
 
 /*!
- * @brief バイナリデータをWTHフレーム構造体に展開する
+ * @brief Decode binary data into a WTH frame
  *
- * @param[in] wnr WTHレコード構造体
- * @param[in] frame バイナリデータ
- * @return WTHフレーム構造体を返す。
+ * @param[in] whr WTH record
+ * @param[in] frame binary frame data
+ * @return decoded WTH frame
  */
 wth_frame binary2wth_frame(wth_record whr, const unsigned char *frame) {
   int i, j;

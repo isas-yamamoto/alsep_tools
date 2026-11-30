@@ -1,5 +1,5 @@
 /*! @file util.h
- *  @brief 共通的に利用する関数郡の宣言
+ *  @brief Utility functions shared by the PSE, WT-N and WT-H tools
  *  @author: Yukio Yamamoto,Ryuhei Yamada
  *  @date 2010/08/25
  */
