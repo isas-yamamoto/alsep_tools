@@ -1,6 +1,10 @@
+dist_check_SCRIPTS = test_cli.sh
+TESTS = test_cli.sh
+AM_TESTS_ENVIRONMENT = top_builddir=$(top_builddir); export top_builddir;
+
 if HAVE_GTEST
 check_PROGRAMS = test_util
-TESTS = $(check_PROGRAMS)
+TESTS += $(check_PROGRAMS)
 endif
 
 test_util_SOURCES = test_util.cc
