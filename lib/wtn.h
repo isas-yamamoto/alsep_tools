@@ -111,7 +111,8 @@ typedef struct tag_wtn_frame {
   //! frame counter
   uint32_t frame_count;
 
-  //! mode bit (1 for frame1=normal bit rate, 1 for frame2=slow bit rate)
+  //! mode bit; same as pse_frame.mode_bit (see pse.h).
+  //! UTIG Technical Report No. 118 does not list the ALSEP ID for Apollo 17.
   uint32_t mode_bit;
 
   //! Data of Short period seismometer Z-component

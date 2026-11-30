@@ -50,3 +50,6 @@ modules.order
 Module.symvers
 Mkfile.old
 dkms.conf
+
+# Reference documents (not distributed)
+TechRept-118.rtf

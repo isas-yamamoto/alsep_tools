@@ -85,7 +85,12 @@ typedef struct tag_pse_frame {
   //! frame counter
   uint32_t frame_count;
   
-  //! mode bit (1 for frame1=normal bit rate, 1 for frame2=slow bit rate)
+  //! mode bit; its meaning depends on the frame number:
+  //!  - frame 1: 1 means normal bit rate
+  //!  - frame 2: 1 means slow bit rate
+  //!  - frames 3-5: ALSEP ID, one bit per frame
+  //!    (station 11: 011, 12: 010, 14: 110, 15: 011, 16: 001)
+  //! See UTIG Technical Report No. 118, PSE tape data format.
   uint32_t mode_bit;
   
   //! Data of Short period seismometer Z-component
