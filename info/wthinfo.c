@@ -91,7 +91,6 @@ int main(int argc, char** argv) {
   int verbose_frame = 0;
   int verbose_data = 0;
   int ignore_duplicated = 0;
-  int select_package = -1;
 
   // ----------------------------------------
   // Apollo related variables

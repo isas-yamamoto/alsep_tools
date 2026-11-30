@@ -33,10 +33,8 @@ int main(int argc, char** argv) {
   uint32_t process_flag;
   int i;
   
-  long rec_offset;
   
   //initial value of Frame time error at last frame in one record
-  uint32_t msec_of_year_fmax = 0;
   
   // ----------------------------------------
   // Apollo related variables
@@ -79,7 +77,6 @@ int main(int argc, char** argv) {
   // Frame registration
   // ----------------------------------------
   process_flag = FLAG_FIRST_DATA_OF_FILE;
-  rec_offset = ftell(f);
   while ((r=fread(record, sizeof(unsigned char), SIZE_HEADER, f))>0) {
     if (r != SIZE_HEADER) {
       log_printf(LOG_ERROR, __FILE__, __LINE__,
@@ -135,7 +132,7 @@ int main(int argc, char** argv) {
     }
     
     // Register first frame into database
-    for (i=0; i<wnr.num_asta; i++) {
+    for (i=0; i<(int)wnr.num_asta; i++) {
       
       set_independent_data(&wnf[i]);
       wnf[i].process_flag |= process_flag | FLAG_TOP_OF_RECORD;
@@ -170,8 +167,6 @@ int main(int argc, char** argv) {
       
       print_pg_copy(id, SIZE_HEADER*num_header+i*SIZE_FRAME, SIZE_FRAME, wnr, wnf[i]);
     }
-    
-    msec_of_year_fmax = wnf[i-1].msec_of_year;
   }
   printf("\\.\n");
   

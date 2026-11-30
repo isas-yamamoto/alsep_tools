@@ -134,6 +134,7 @@ wth_frame binary2wth_frame(wth_record whr, const unsigned char *frame) {
   int i, j;
   int part1, part2, part3, part4;
   wth_frame whf;
+  (void)whr;
   int sub_frame_array[] = {-1, 2, 3, 1};
   
   memset(&whf, 0, sizeof(whf));

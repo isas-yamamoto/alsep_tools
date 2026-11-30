@@ -80,7 +80,6 @@ int main(int argc, char **argv)
   char filename[PATH_MAX + 1];
   int error_flag;
   int i;
-  uint32_t doy, hh, mm, ss, ms;
   char *basec = NULL, *bname;
 
   // ----------------------------------------

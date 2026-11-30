@@ -144,6 +144,7 @@ wtn_frame binary2wtn_frame(wtn_record wnr, const unsigned char *frame) {
   int i, j;
   wtn_frame wnf;
   int32_t la[21], lb[21], lc[21];
+  (void)wnr;
 
   memset(&wnf, 0, sizeof(wnf));
   

@@ -20,7 +20,6 @@
 
 #define SET_ARG(var,n,size) {strncpy(var, argv[n], size); var[size] = '\0';}
 
-void print_sql(int id, int offset, int len, pse_record pr, pse_frame pf);
 
 void print_pg_copy_init();
 void print_pg_copy(int id, int offset, int len, pse_record pr, pse_frame pf);
@@ -140,7 +139,7 @@ int main(int argc, char** argv) {
     print_pg_copy(id, rec_offset+frame_offset, size_part, pr,pf[0]);
     
     // register remnant frames into database
-    for(i = 1; i < (SIZE_LOGICAL_RECORD * pr.phys_records);i++) {
+    for(i = 1; i < (int)(SIZE_LOGICAL_RECORD * pr.phys_records);i++) {
       frame_offset = SIZE_PSE_HEADER+size_part*i;
       unsigned char* frame = &record[frame_offset];
       pf[i] = binary2pse_frame(pr,frame);
@@ -186,78 +185,6 @@ main_finish:
   putchar('\n');
   
   return 0;
-}
-
-void print_sql(int id, int offset, int len, pse_record pr, pse_frame pf) {
-  char time_org[SIZE_TIME_STRING];
-  char time[SIZE_TIME_STRING];
-  uint32_t doy, hh, mm, ss, ms;
-  char sql_spz[SIZE_SQL];
-  char sql_lpx[SIZE_SQL], sql_lpy[SIZE_SQL], sql_lpz[SIZE_SQL];
-
-  msec_of_year_to_date(pf.msec_of_year, &doy, &hh, &mm, &ss, &ms);
-
-  if (doy >= 1 && doy <= 366) {
-    sprintf(time,"'%04d.%03d %02d:%02d:%02d.%03d'", pr.year, doy, hh,mm,ss,ms);
-  } else {
-    sprintf(time,"NULL");
-  }
-  strcpy(time_org, time);
-  
-  printf(
-	 "INSERT INTO TBL_PSE ("
-	 "FILE_ID,"
-	 "POS,"
-	 "LENGTH,"
-	 "AP_STATION,"
-	 "GROUND_STATION,"
-	 "TIME_ORIGINAL,"
-	 "TIME,"
-	 "SP_Z,"
-	 "LP_X,"
-	 "LP_Y,"
-	 "LP_Z,"
-	 "TIDAL_X,"
-	 "TIDAL_Y,"
-	 "TIDAL_Z,"
-	 "INST_TEMP,"
-	 "PROCESS_FLAG,"
-	 "ERROR_FLAG,"
-	 "TIME_FLAG"
-	 ") VALUES ("
-	 "'%d',"
-	 "'%d',"
-	 "'%d',"
-	 "'%d',"
-	 "'%d',"
-	 "%s,"
-	 "%s,"
-	 "'{%s}',"
-	 "'{%s}',"
-	 "'{%s}',"
-	 "'{%s}',"
-	 "'%d',"
-	 "'%d',"
-	 "'%d',"
-	 "'%d',"
-	 "'%d',"
-	 "'%d',"
-	 "'%d');\n",
-	 id,
-	 offset,
-	 len,
-	 pr.apollo_station,
-	 pf.alsep_tracking_station_id,
-	 time_org,
-	 time_org,
-	 (pr.format == FORMAT_OLD) ? intary2str(pf.spz,COUNTS_PER_FRAME_FOR_PSE_SP,sql_spz,SIZE_SQL) : NULL,
-	 intary2str(pf.lpx,COUNTS_PER_FRAME_FOR_PSE_LP,sql_lpx,SIZE_SQL),
-	 intary2str(pf.lpy,COUNTS_PER_FRAME_FOR_PSE_LP,sql_lpy,SIZE_SQL),
-	 intary2str(pf.lpz,COUNTS_PER_FRAME_FOR_PSE_LP,sql_lpz,SIZE_SQL),
-	 pf.TidX, pf.TidY, pf.TidZ, pf.InstT,
-	 pf.process_flag,
-	 pf.error_flag,
-	 0);
 }
 
 void print_pg_copy_init() {

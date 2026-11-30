@@ -80,7 +80,6 @@ int main(int argc, char **argv)
   int size_part;
   int i;
   long frame_offset;
-  uint32_t doy, hh, mm, ss, ms;
   char *basec, *bname;
 
   //initial value of Frame time error at last frame in one record
@@ -159,7 +158,7 @@ int main(int argc, char **argv)
     pse_csv_output(bname, pr, pf[0]);
 
     // register remnant frames into database
-    for (i = 1; i < (SIZE_LOGICAL_RECORD * pr.phys_records); i++)
+    for (i = 1; i < (int)(SIZE_LOGICAL_RECORD * pr.phys_records); i++)
     {
       frame_offset = SIZE_PSE_HEADER + size_part * i;
       unsigned char *frame = &record[frame_offset];

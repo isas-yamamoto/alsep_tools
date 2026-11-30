@@ -12,37 +12,6 @@
 #include "util.h"
 
 /*!
- * @brief convert microseconds of year to doy and time
- *
- * @param[in] usec_of_year microseconds of year
- * @param[out] doy day of year
- * @param[out] hh hours (0-23)
- * @param[out] mm minutes (0-59)
- * @param[out] ss seconds (0-59)
- * @param[out] us microseconds (0-999)
- * @attention minimum value of msec_of_year is 8,640,000,000[msec],
- *  the minimum value of doy output is 1.
- */
-void usec_of_year_to_date(double usec_of_year,
-                          uint32_t *doy, uint32_t *hh, uint32_t *mm, uint32_t *ss, double *us)
-{
-  uint32_t doy_rem, hh_rem;
-  uint32_t sec_of_year = (uint32_t)(usec_of_year / 1.0e6);
-
-  *us = usec_of_year - sec_of_year*1.0e6;
-
-  *doy = (uint32_t)(sec_of_year / 86400);
-  doy_rem = (uint32_t)(sec_of_year % 86400);
-
-  *hh = doy_rem / 3600U;
-  hh_rem = doy_rem % 3600U;
-
-  *mm = hh_rem / 60U;
-  *ss = hh_rem % 60U;
-}
-
-
-/*!
  * @brief 年単位の通算ミリ秒を年単位の通算日(DOY)と時刻に変換する
  *
  * @param[in] msec_of_year 年単位の通算ミリ秒
@@ -102,33 +71,6 @@ int32_t doy_to_date_string(uint32_t year, uint32_t doy, char date_string[11]) {
 
   day = doy;
   sprintf(date_string, "%04d-%02d-%02d", year, month, day);
-  return TRUE;
-}
-
-/*!
- * @brief convert milliseconds to date string
- *
- * @param[in] year year
- * @param[in] msec_of_year milliseconds of year
- * @param[in] us_offset microseconds offset
- * @param[out] date_string date_string
- * @return TRUE if date conversion is success. Otherwise, FALSE.
- */
-int32_t msec_of_year_to_date_string(uint32_t year, int64_t msec_of_year, double us_offset, char *date_string) {
-  uint32_t doy, hh, mm, ss, ms;
-  double us;
-  char date[11]; /* YYYY-mm-dd */
-  int32_t ret;
-  double usec_of_year = msec_of_year;
-  usec_of_year = usec_of_year * 1.0e3 + us_offset;
-  usec_of_year_to_date(usec_of_year, &doy, &hh, &mm, &ss, &us);
-  ret = doy_to_date_string(year, doy, date);
-  if (ret == FALSE) {
-    memset(date_string, 0, SIZE_TIME_STRING);
-    return ret;
-  }
-
-  sprintf(date_string, "%s %02d:%02d:%02d.%06.0f", date, hh, mm, ss, us);
   return TRUE;
 }
 
@@ -212,8 +154,8 @@ ssize_t filesize(const char *filename) {
  *
  * @param[in] x1 補間対象点の2つ前の点
  * @param[in] x2 補間対象点の1つ前の点
- * @param[in] x4 補間対象点の1つ後の点
- * @param[in] x5 補間対象点の2つ後の点
+ * @param[in] x3 補間対象点の1つ後の点
+ * @param[in] x4 補間対象点の2つ後の点
  * @return 補間された値を返す
  */
 int32_t interp(int32_t x1, int32_t x2, int32_t x3, int32_t x4) {

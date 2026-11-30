@@ -28,7 +28,6 @@ void usage(const char *cmd)
 void wtn_csv_output(const char *filename, wtn_record wnr, wtn_frame wnf)
 {
   int i;
-  uint32_t doy, hh, mm, ss, ms;
   uint64_t msec_of_year;
   double dmsec = 64 * 10 / 1060.0 * 1000;
   int apollo_station[] = {-1, 12, 15, 16, 14, 17};
@@ -246,7 +245,7 @@ int main(int argc, char **argv)
     }
 
     // first frame
-    for (i = 0; i < wnr.num_asta; i++)
+    for (i = 0; i < (int)wnr.num_asta; i++)
     {
       if (wnf[i].alsep_package_id != ALSEP_PACKAGE_ID_APOLLO_17)
       {

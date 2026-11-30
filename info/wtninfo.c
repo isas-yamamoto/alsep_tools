@@ -23,7 +23,6 @@ void usage(const char* cmd) {
 
 void display_frame(wtn_frame wnf) {
   uint32_t doy, hh, mm, ss, ms;
-  int i;
   
   msec_of_year_to_date(wnf.msec_of_year, &doy, &hh, &mm, &ss, &ms);
   printf("frame info:");
@@ -269,7 +268,7 @@ int main(int argc, char** argv) {
     }
     
     // first frame
-    for (i=0; i<wnr.num_asta; i++) {
+    for (i=0; i<(int)wnr.num_asta; i++) {
       if (wnf[i].alsep_package_id != ALSEP_PACKAGE_ID_APOLLO_17) {
 	wnf[i].spz[0] = wnf[i].spz[1];
       }
@@ -287,7 +286,7 @@ int main(int argc, char** argv) {
       }
       
       if (select_package == -1 ||
-	  select_package == wnf[i].alsep_package_id) {
+	  select_package == (int)wnf[i].alsep_package_id) {
 	
 	if (verbose_frame) {
 	  display_frame(wnf[i]);
@@ -330,7 +329,7 @@ int main(int argc, char** argv) {
       }
       
       if (select_package == -1 ||
-	  select_package == wnf[i].alsep_package_id) {
+	  select_package == (int)wnf[i].alsep_package_id) {
 	
 	if (verbose_frame) {
 	  display_frame(wnf[i]);

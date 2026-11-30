@@ -219,7 +219,7 @@ int main(int argc, char** argv) {
     }
     
     // register remnant frames into database
-    for(i = 1; i < (SIZE_LOGICAL_RECORD * pr.phys_records);i++) {
+    for(i = 1; i < (int)(SIZE_LOGICAL_RECORD * pr.phys_records);i++) {
       frame_offset = SIZE_PSE_HEADER+size_part*i;
       unsigned char* frame = &record[frame_offset];
       

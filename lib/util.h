@@ -6,6 +6,10 @@
 #ifndef __UTIL_H__
 #define __UTIL_H__
 
+#include <stdint.h>
+#include <stddef.h>
+#include <sys/types.h>
+
 #ifndef TRUE
 #define TRUE 1
 #endif
@@ -21,6 +25,5 @@ ssize_t filesize(const char *filename);
 int32_t interp(int32_t x1, int32_t x2, int32_t x3, int32_t x4);
 int validate_date(int apollo_station, int year, uint64_t msec);
 int doy_to_date_string(uint32_t year, uint32_t doy, char date_string[11]);
-int32_t msec_of_year_to_date_string(uint32_t year, int64_t msec_of_year, double us_offset, char *date_string);
 
 #endif
