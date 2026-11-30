@@ -47,5 +47,6 @@ void log_printf(int type, const char* filename, int line, char *format, ...) {
   
   fprintf(stderr,"%s[%d] ", filename, line);
   vfprintf(stderr, format, ap);
+  va_end(ap);
   fprintf(stderr,"\n");
 }

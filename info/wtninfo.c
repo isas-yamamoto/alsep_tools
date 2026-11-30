@@ -108,7 +108,7 @@ int main(int argc, char** argv) {
   FILE *f;
   size_t r;
   char filename[PATH_MAX+1];
-  uint32_t process_flag;
+  uint32_t process_flag = FLAG_FIRST_DATA_OF_FILE;
   uint32_t error_flag;
   int i;
 
@@ -354,6 +354,12 @@ int main(int argc, char** argv) {
     }
   }
   
+  if (fmax <= 0) {
+    log_printf(LOG_ERROR, __FILE__, __LINE__,
+               "no frame data: %s", filename);
+    goto main_finish;
+  }
+
   printf("%s,%d,%d%d%d%d%d,%d,",
 	 filename,
 	 wnr.original_id,

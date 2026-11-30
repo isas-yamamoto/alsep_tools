@@ -130,10 +130,10 @@ int main(int argc, char** argv) {
     if (pf[0].error_flag >= 0x0100) {
 	log_printf(LOG_WARNING, __FILE__, __LINE__,
 		   "frame error: code=0x%04x %s offset=%d msec_of_year=%"PRId64,
-                   pf[i].error_flag,
+                   pf[0].error_flag,
                    filename,
 		   frame_offset,
-                   pf[i].msec_of_year);      
+                   pf[0].msec_of_year);      
     }
       
     print_pg_copy_init();    

@@ -105,10 +105,10 @@ int main(int argc, char **argv)
   FILE *f;
   size_t r;
   char filename[PATH_MAX + 1];
-  uint32_t process_flag;
+  uint32_t process_flag = FLAG_FIRST_DATA_OF_FILE;
   uint32_t error_flag;
   int i;
-  char *basec, *bname;
+  char *basec = NULL, *bname;
 
   // ----------------------------------------
   // Apollo related variables

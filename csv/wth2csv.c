@@ -81,7 +81,7 @@ int main(int argc, char **argv)
   int error_flag;
   int i;
   uint32_t doy, hh, mm, ss, ms;
-  char *basec, *bname;
+  char *basec = NULL, *bname;
 
   // ----------------------------------------
   // Apollo related variables
@@ -217,8 +217,8 @@ int main(int argc, char **argv)
       whf[fmax] = binary2wth_frame(whr, frame);
       error_flag = check_wth_frame(whf[fmax], whr.year);
       wth_csv_output(bname, whr, whf[fmax]);
+      fmax++;
     }
-    fmax++;
   }
 
 main_finish:

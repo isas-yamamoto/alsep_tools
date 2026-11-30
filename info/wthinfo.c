@@ -251,6 +251,12 @@ int main(int argc, char** argv) {
     }
   }
 
+  if (fmax <= 0) {
+    log_printf(LOG_ERROR, __FILE__, __LINE__,
+               "no frame data: %s", filename);
+    goto main_finish;
+  }
+
   printf("%s,%d,%d%d%d%d%d,%d,",
 	 filename,
 	 whr.original_id,
