@@ -157,7 +157,7 @@ int main(int argc, char **argv)
     whr = binary2wth_record(record);
     error_flag = check_wth_record(whr);
 
-    if (ERROR_INVALID_FORMAT && error_flag)
+    if (error_flag & ERROR_INVALID_FORMAT)
     {
       log_printf(LOG_ERROR, __FILE__, __LINE__,
                  "invalid format");

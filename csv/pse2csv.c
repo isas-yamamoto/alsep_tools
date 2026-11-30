@@ -132,7 +132,7 @@ int main(int argc, char **argv)
     pr = binary2pse_record(record);
     pr.error_flag = check_pse_record(pr);
 
-    if (ERROR_INVALID_FORMAT && pr.error_flag)
+    if (pr.error_flag & ERROR_INVALID_FORMAT)
     {
       log_printf(LOG_ERROR, __FILE__, __LINE__, "invalid format");
       break;
