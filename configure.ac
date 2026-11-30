@@ -12,6 +12,10 @@ AC_PROG_CC
 AC_PROG_CXX
 
 # Checks for libraries.
+PKG_CHECK_MODULES([GTEST], [gtest], [have_gtest=yes], [have_gtest=no])
+AM_CONDITIONAL([HAVE_GTEST], [test "x$have_gtest" = xyes])
+AS_IF([test "x$have_gtest" != xyes],
+      [AC_MSG_WARN([googletest not found; 'make check' will not build the unit tests])])
 
 # Checks for header files.
 AC_CHECK_HEADERS([limits.h stdint.h stdlib.h string.h unistd.h])
@@ -33,6 +37,7 @@ AC_CONFIG_FILES([Makefile
                  pgcopy/Makefile
                  script/Makefile
                  csv/Makefile
-                 sql/Makefile])
+                 sql/Makefile
+                 tests/Makefile])
 AC_PROG_RANLIB
 AC_OUTPUT
