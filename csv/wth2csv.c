@@ -19,7 +19,8 @@
 
 void usage(const char *cmd)
 {
-  fprintf(stderr, "usage: %s wthfile\n", cmd);
+  fprintf(stderr, "usage: %s [-i] wthfile\n", cmd);
+  fprintf(stderr, "  -i  ignore missing duplicated header (accept single-header files)\n");
 }
 
 void wth_csv_output(const char *filename, wth_record whr, wth_frame whf)
@@ -94,16 +95,30 @@ int main(int argc, char **argv)
   int max_wth_frame;
   int fmax = -1;
   int num_header = 2;
+  int ignore_duplicated = 0;
+  int ch;
 
   // ----------------------------------------
   // Command line option
   // ----------------------------------------
-  if (argc != 2)
+  while ((ch = getopt(argc, argv, "i")) != -1)
+  {
+    switch (ch)
+    {
+    case 'i':
+      ignore_duplicated = 1;
+      break;
+    default:
+      usage(argv[0]);
+      return EXIT_FAILURE;
+    }
+  }
+  if (argc - optind != 1)
   {
     usage(argv[0]);
     return EXIT_FAILURE;
   }
-  SET_ARG(filename, 1, PATH_MAX);
+  SET_ARG(filename, optind, PATH_MAX);
 
   // ----------------------------------------
   // PROGRAM MAIN
@@ -164,7 +179,14 @@ int main(int argc, char **argv)
       {
         log_printf(LOG_ERROR, __FILE__, __LINE__,
                    "header is not duplicated.");
-        goto main_finish;
+        if (!ignore_duplicated)
+        {
+          goto main_finish;
+        }
+        // single header: rewind so the bytes just read are parsed as frame data
+        fseek(f, -SIZE_HEADER, SEEK_CUR);
+        num_header = 1;
+        break;
       }
     }
 

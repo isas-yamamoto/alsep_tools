@@ -111,7 +111,7 @@ int main(int argc, char** argv) {
     }
     
     // Allocate memory
-    max_wth_frame = (fsize-SIZE_HEADER*2)/SIZE_FRAME;
+    max_wth_frame = (fsize-SIZE_HEADER*num_header)/SIZE_FRAME;
     if ((fsize-SIZE_HEADER*num_header)%SIZE_FRAME!=0) {
       max_wth_frame++;
     }

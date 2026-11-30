@@ -52,7 +52,7 @@ int main(int argc, char** argv) {
   int count_header = 2;
   
   // PROGRAM MAIN
-  if (argc < 2){
+  if (argc < 3){
     fprintf(stderr, "%s id filename\n", argv[0]);
     return -1;
   }
